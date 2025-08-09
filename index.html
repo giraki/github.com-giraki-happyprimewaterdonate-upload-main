@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>기부 캠페인 — 함께하는 나눔</title>
+<style>
+  body {
+    font-family: 'Nanum Gothic', sans-serif;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 0 20px;
+    background-color: #f9fbff;
+    color: #333;
+  }
+  h1 {
+    color: #3b6ad8;
+    text-align: center;
+  }
+  form {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgb(0 0 0 / 0.1);
+    margin-top: 20px;
+  }
+  label {
+    font-weight: bold;
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 6px;
+  }
+  input[type=text], input[type=number] {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 16px;
+  }
+  button {
+    margin-top: 25px;
+    width: 100%;
+    background-color: #3b6ad8;
+    border: none;
+    padding: 14px 0;
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #2c53b2;
+  }
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background-color: rgba(0,0,0,0.3);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+  }
+  .modal {
+    background: #dbe7ff;
+    border-radius: 12px;
+    padding: 30px 40px;
+    text-align: center;
+    box-shadow: 0 3px 20px rgb(0 0 0 / 0.2);
+    max-width: 350px;
+  }
+  .modal h2 {
+    color: #2a47b0;
+    margin-bottom: 8px;
+    font-size: 20px;
+  }
+  .modal p {
+    color: #2a47b0;
+    margin-bottom: 4px;
+    font-weight: 600;
+    font-size: 18px;
+  }
+  .modal small {
+    color: #2a47b0;
+    font-weight: 500;
+  }
+  .modal button.close-btn {
+    margin-top: 20px;
+    background-color: #2a47b0;
+    border: none;
+    color: white;
+    font-weight: 700;
+    padding: 10px 18px;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .modal button.close-btn:hover {
+    background-color: #1f357a;
+  }
+</style>
+</head>
+<body>
+
+<h1>함께하는 나눔 기부 캠페인</h1>
+<p style="text-align:center;">소중한 마음을 나누어 주세요. 여러분의 기부가 큰 힘이 됩니다.</p>
+
+<form id="donationForm">
+  <label for="name">이름</label>
+  <input id="name" name="name" type="text" placeholder="이름을 입력하세요" required />
+
+  <label for="amount">기부 금액 (원)</label>
+  <input id="amount" name="amount" type="number" min="1" placeholder="기부할 금액을 입력하세요" required />
+
+  <button type="submit">기부하기</button>
+</form>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h2>감사합니다, <span id="donorName"></span>님!</h2>
+    <p>아래 계좌번호로 <strong><span id="donationAmount"></span>원</strong>을 송금해 주세요.</p>
+    <p><strong>은행: 기업은행 000-5032-4897</strong></p>
+    <small>예금주: 조순옥</small>
+    <br />
+    <button class="close-btn" id="closeModalBtn">닫기</button>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('donationForm');
+  const modalOverlay = document.getElementById('modalOverlay');
+  const donorNameSpan = document.getElementById('donorName');
+  const donationAmountSpan = document.getElementById('donationAmount');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+
+  form.addEventListener('submit', function(event) {
+    event.preventDefault();
+    const name = form.name.value.trim();
+    const amount = form.amount.value;
+    if(name && amount > 0) {
+      donorNameSpan.textContent = name;
+      donationAmountSpan.textContent = amount;
+      modalOverlay.style.display = 'flex';
+    }
+  });
+
+  closeModalBtn.addEventListener('click', () => {
+    modalOverlay.style.display = 'none';
+    form.reset();
+  });
+
+  modalOverlay.addEventListener('click', (e) => {
+    if(e.target === modalOverlay) {
+      modalOverlay.style.display = 'none';
+      form.reset();
+    }
+  });
+</script>
+
+</body>
+</html>
